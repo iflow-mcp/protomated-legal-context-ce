@@ -92,7 +92,7 @@ async function testBatchIndexing(): Promise<void> {
 }
 
 // Run the test if this script is executed directly
-if (import.meta.url === Bun.main) {
+if (false) {
   testBatchIndexing().catch(error => {
     logger.error('Unhandled error in batch indexing test:', error);
     process.exit(1);

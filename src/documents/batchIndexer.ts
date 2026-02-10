@@ -52,7 +52,7 @@ export interface BatchIndexingResult {
 async function loadIndexedDocumentIds(): Promise<Set<string>> {
   try {
     if (fs.existsSync(INDEXED_DOCS_PATH)) {
-      const data = await Bun.file(INDEXED_DOCS_PATH).text();
+      const data = await (await import("fs")).promises.readFile(INDEXED_DOCS_PATH, "utf-8");
       const parsed = JSON.parse(data);
       const ids = new Set(parsed.documentIds || []);
       logger.info(`Loaded ${ids.size} previously indexed document IDs`);
@@ -76,7 +76,7 @@ async function saveIndexedDocumentIds(documentIds: Set<string>): Promise<void> {
       lastUpdated: new Date().toISOString(),
     };
 
-    await Bun.write(INDEXED_DOCS_PATH, JSON.stringify(saveData, null, 2));
+    await (await import("fs")).promises.writeFile(INDEXED_DOCS_PATH, JSON.stringify(saveData, null, 2));
     logger.info(`Saved ${documentIds.size} indexed document IDs to tracking file`);
   } catch (error) {
     logger.error(`Error saving indexed document IDs: ${error}`);

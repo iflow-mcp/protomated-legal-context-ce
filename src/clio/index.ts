@@ -14,13 +14,13 @@
  * It coordinates the OAuth server, API client, and document processing.
  */
 
-import { Server } from "bun";
+import http from "http";
 import { config } from "../config";
 import { logger } from "../logger";
 import { clioApiClient } from "./apiClient";
 import { startOAuthServer } from "./httpServer";
 
-let oauthServer: Server | null = null;
+let oauthServer: http.Server | null = null;
 
 /**
  * Initialize the Clio integration

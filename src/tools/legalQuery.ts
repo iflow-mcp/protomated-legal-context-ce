@@ -44,7 +44,7 @@ let queryDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
 async function loadQueryCounter() {
   try {
     if (existsSync(QUERY_COUNTER_FILE)) {
-      const data = await Bun.file(QUERY_COUNTER_FILE).text();
+      const data = await (await import("fs")).promises.readFile(QUERY_COUNTER_FILE, "utf-8");
       const counterData = JSON.parse(data);
       queryCount = counterData.count || 0;
       queryDate = counterData.date || new Date().toISOString().split('T')[0];
@@ -67,7 +67,7 @@ async function saveQueryCounter() {
       count: queryCount,
       date: queryDate
     };
-    await Bun.write(QUERY_COUNTER_FILE, JSON.stringify(counterData, null, 2));
+    await (await import("fs")).promises.writeFile(QUERY_COUNTER_FILE, JSON.stringify(counterData, null, 2));
     logger.debug(`Saved query counter to file: ${queryCount} queries on ${queryDate}`);
   } catch (error) {
     logger.error("Error saving query counter to file:", error);

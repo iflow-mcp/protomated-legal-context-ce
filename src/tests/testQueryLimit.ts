@@ -70,7 +70,7 @@ async function runTest() {
 
   // Delete existing counter file to start fresh
   if (existsSync(QUERY_COUNTER_FILE)) {
-    Bun.write(QUERY_COUNTER_FILE, "");
+    await (await import("fs")).promises.writeFile(QUERY_COUNTER_FILE, "");
     logger.info("Deleted existing counter file");
   }
 

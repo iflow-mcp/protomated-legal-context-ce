@@ -98,7 +98,7 @@ async function startScheduledIndexing() {
 }
 
 // Check if this script is being run directly
-if (import.meta.url === Bun.main) {
+if (false) {
   // Handle process termination gracefully
   process.on('SIGINT', () => {
     logger.info('Scheduled indexing service stopped by user');

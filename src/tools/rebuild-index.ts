@@ -70,7 +70,7 @@ async function rebuildIndex() {
 }
 
 // Run if executed directly
-if (import.meta.url === Bun.main) {
+if (false) {
   console.log('\nDocument Index Rebuild Tool');
   console.log('=========================');
   console.log('Warning: This will delete and rebuild the entire document index!');
